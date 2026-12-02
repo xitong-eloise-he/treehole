@@ -6,10 +6,8 @@
   const $ = id => document.getElementById(id);
   const VIEWS = ["auth", "feed", "topics", "write", "messages", "chat", "admin"];
 
-  // ───────── Language ─────────
-  let lang = "zh";
-  try { lang = localStorage.getItem("lang") || (navigator.language.startsWith("zh") ? "zh" : "en"); } catch {}
-  const t = (k, ...a) => { const v = window.I18N[lang][k]; return typeof v === "function" ? v(...a) : v; };
+  // ───────── Strings (English only) ─────────
+  const t = (k, ...a) => { const v = window.I18N.en[k]; return typeof v === "function" ? v(...a) : v; };
 
   // ───────── Helpers ─────────
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -61,7 +59,7 @@
     const name = parts[0] || "square";
     if (name === "topic" && GROUPS.emotion.concat(GROUPS.life).includes(parts[1])) return { name: "topic", topic: parts[1] };
     if (name === "chat" && /^\d+$/.test(parts[1] || "")) return { name: "chat", id: Number(parts[1]) };
-    if (["square", "topics", "write", "messages", "admin"].includes(name)) return { name };
+    if (["square", "topics", "write", "messages", "admin", "signin"].includes(name)) return { name };
     return { name: "square" };
   }
 
@@ -74,7 +72,9 @@
     clearInterval(chatTimer); chatTimer = null;
     if (!cfgOk) { show(null); showSetup(); return; }
     $("tabs").hidden = !session;
-    if (!session) { show("auth"); return; }
+    // Everyone gets an anonymous account automatically. #/signin is only for the admin's email sign-in.
+    if (route.name === "signin") { show("auth"); return; }
+    if (!session) { show(null); return; }
     if (route.name === "admin" && !profile?.is_admin) route = { name: "square" };
     const tab = route.name === "topic" ? "topics" : route.name === "chat" ? "messages" : route.name;
     document.querySelectorAll("[data-tab]").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
@@ -90,34 +90,15 @@
   window.addEventListener("hashchange", go);
 
   function applyLang() {
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.title = lang === "zh" ? "树洞 Treehole" : "Treehole 树洞";
     document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
     document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
     document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
-    $("lang-toggle").textContent = lang === "zh" ? "EN" : "中文";
     if (cfg.emailCode === false) {
       document.querySelector('[data-i18n="sendLink"]').textContent = t("sendLinkOnly");
       document.querySelector('[data-i18n="signInHint"]').textContent = t("signInHintLink");
     }
     renderMe();
   }
-  $("lang-toggle").onclick = () => {
-    lang = lang === "zh" ? "en" : "zh";
-    try { localStorage.setItem("lang", lang); } catch {}
-    applyLang();
-    rerender();
-  };
-  function rerender() {
-    if (!session) return;
-    if (route.name === "square" || route.name === "topic") { renderFeedHead(); renderFeed(); }
-    if (route.name === "topics") loadTopics();
-    if (route.name === "write") renderWrite();
-    if (route.name === "messages") renderConversations();
-    if (route.name === "chat") renderChat();
-    if (route.name === "admin") renderReports();
-  }
-
   function showSetup() {
     const el = $("setup");
     el.hidden = false;
@@ -132,7 +113,8 @@
       const { data } = await sb.from("profiles").select("nickname,is_admin,banned").eq("id", session.user.id).maybeSingle();
       profile = data;
     }
-    $("sign-out").hidden = !session;
+    // Anonymous visitors have no way back into their account, so only email (admin) accounts can sign out.
+    $("sign-out").hidden = !session || session.user.is_anonymous;
     $("tab-admin").hidden = !profile?.is_admin;
     renderMe();
     clearInterval(inboxTimer);
@@ -169,6 +151,7 @@
     });
     btn.disabled = false;
     if (error) setStatus($("auth-status"), t("codeWrong"), true);
+    else location.hash = "#/square";
   };
   $("sign-out").onclick = async () => { await sb.auth.signOut(); location.hash = "#/square"; };
 
@@ -579,8 +562,19 @@
   if (!cfgOk) { showSetup(); }
   else {
     // Fires INITIAL_SESSION once on load, then again whenever someone signs in or out.
+    // No session (first visit, or after the admin signs out) → quietly create an anonymous account.
+    // Requires Supabase → Authentication → Sign In / Providers → "Allow anonymous sign-ins".
+    async function signInAnon() {
+      const { error } = await sb.auth.signInAnonymously();
+      if (error) {
+        const el = $("setup");
+        el.hidden = false;
+        el.innerHTML = `<h2>${esc(t("anonFailTitle"))}</h2><p>${esc(t("error") + error.message)}</p>`;
+      }
+    }
     sb.auth.onAuthStateChange((evt, s) => {
-      if (evt === "INITIAL_SESSION" || (s?.user.id || null) !== (session?.user.id || null)) setTimeout(() => onSession(s), 0);
+      if (!s) { session = null; profile = null; setTimeout(signInAnon, 0); return; }
+      if (evt === "INITIAL_SESSION" || s.user.id !== session?.user.id) setTimeout(() => onSession(s), 0);
     });
   }
 })();

@@ -1,31 +1,30 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>树洞 Treehole</title>
-<meta name="description" content="匿名说出烦心事，也匿名倾听别人。An anonymous place to share what's on your mind and listen to others.">
+<title>Treehole</title>
+<meta name="description" content="An anonymous place to share what's on your mind and listen to others.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap">
-<link rel="stylesheet" href="style.css?v=202611152020">
+<link rel="stylesheet" href="style.css?v=202612012030">
 </head>
 <body>
 <header class="top">
   <div class="top-inner">
-    <a class="brand" href="#/square"><span class="hole" aria-hidden="true"></span><span data-i18n="brand">树洞</span></a>
+    <a class="brand" href="#/square"><span class="hole" aria-hidden="true"></span><span data-i18n="brand">Treehole</span></a>
     <div class="top-actions">
-      <button type="button" class="ghost small" id="lang-toggle" aria-label="Switch language">EN</button>
       <span class="me" id="me" hidden></span>
-      <button type="button" class="ghost small" id="sign-out" hidden data-i18n="signOut">退出</button>
+      <button type="button" class="ghost small" id="sign-out" hidden data-i18n="signOut">Sign out</button>
     </div>
   </div>
   <nav class="tabs" id="tabs" hidden>
     <div class="tabs-inner">
-      <a href="#/square" data-tab="square" data-i18n="tabSquare">广场</a>
-      <a href="#/topics" data-tab="topics" data-i18n="tabTopics">话题</a>
-      <a href="#/write" data-tab="write" class="tab-write" data-i18n="tabWrite">发布</a>
-      <a href="#/messages" data-tab="messages"><span data-i18n="tabMessages">私信</span><span class="badge" id="unread-badge" hidden></span></a>
-      <a href="#/admin" data-tab="admin" id="tab-admin" hidden data-i18n="tabAdmin">管理</a>
+      <a href="#/square" data-tab="square" data-i18n="tabSquare">Square</a>
+      <a href="#/topics" data-tab="topics" data-i18n="tabTopics">Topics</a>
+      <a href="#/write" data-tab="write" class="tab-write" data-i18n="tabWrite">Write</a>
+      <a href="#/messages" data-tab="messages"><span data-i18n="tabMessages">Messages</span><span class="badge" id="unread-badge" hidden></span></a>
+      <a href="#/admin" data-tab="admin" id="tab-admin" hidden data-i18n="tabAdmin">Admin</a>
     </div>
   </nav>
 </header>
@@ -35,31 +34,21 @@
 
   <!-- Signed out: only this -->
   <section id="view-auth" hidden>
-    <div class="intro">
-      <h1 data-i18n="tagline">把烦心事说给树洞听</h1>
-      <p data-i18n="intro">说那些不方便和熟人讲的话。这里没人知道你是谁。</p>
-    </div>
-    <ul class="features">
-      <li><strong data-i18n="f1Title">匿名发布</strong><span data-i18n="f1Body">写下心事、感悟、随笔，不暴露真实身份。</span></li>
-      <li><strong data-i18n="f2Title">广场互动</strong><span data-i18n="f2Body">浏览别人的树洞，在评论区安慰、交流、互相开导。</span></li>
-      <li><strong data-i18n="f3Title">匿名私聊</strong><span data-i18n="f3Body">和陌生人一对一文字陪伴；遇到骚扰可以举报和屏蔽。</span></li>
-      <li><strong data-i18n="f4Title">话题社区</strong><span data-i18n="f4Body">按情绪和生活话题找到同频的人。</span></li>
-    </ul>
     <div class="panel">
-      <h2 data-i18n="signInTitle">登录后进入树洞</h2>
-      <p class="muted" data-i18n="signInHint">输入邮箱，我们会发一封带验证码和登录链接的邮件给你。别人只会看到你的随机昵称，看不到邮箱。</p>
+      <h2 data-i18n="signInTitle">Admin sign-in</h2>
+      <p class="muted" data-i18n="signInHint">Enter your email and we'll send you a sign-in code and link. Others only see a random nickname, never your email.</p>
       <form id="auth-form" class="row">
-        <label class="sr" for="auth-email" data-i18n="email">邮箱</label>
+        <label class="sr" for="auth-email" data-i18n="email">Email</label>
         <input id="auth-email" type="email" required autocomplete="email" placeholder="you@example.com">
-        <button type="submit" class="primary" data-i18n="sendLink">发送验证码</button>
+        <button type="submit" class="primary" data-i18n="sendLink">Send code</button>
       </form>
       <form id="code-form" class="code-step" hidden>
-        <label for="auth-code" class="label" data-i18n="codeLabel">输入邮件里的验证码</label>
+        <label for="auth-code" class="label" data-i18n="codeLabel">Enter the code from the email</label>
         <div class="row">
           <input id="auth-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required placeholder="123456">
-          <button type="submit" class="primary" data-i18n="verify">登录</button>
+          <button type="submit" class="primary" data-i18n="verify">Sign in</button>
         </div>
-        <p class="muted small" data-i18n="codeHint">在任何设备上看邮件都可以，把验证码输入到这里。也可以直接点邮件里的链接。</p>
+        <p class="muted small" data-i18n="codeHint">Read the email on any device and type the code here. Clicking the link in the email works too.</p>
       </form>
       <p class="status" id="auth-status" role="status"></p>
     </div>
@@ -68,38 +57,38 @@
   <!-- Square and single topic share this feed view -->
   <section id="view-feed" hidden>
     <div class="view-head">
-      <a href="#/topics" class="back" id="feed-back" hidden data-i18n="backTopics">← 全部话题</a>
+      <a href="#/topics" class="back" id="feed-back" hidden data-i18n="backTopics">← All topics</a>
       <h1 id="feed-title"></h1>
       <p class="muted" id="feed-sub"></p>
     </div>
-    <div class="filters" id="kind-filter" role="radiogroup" data-i18n-aria="kindLabel" aria-label="类型"></div>
+    <div class="filters" id="kind-filter" role="radiogroup" data-i18n-aria="kindLabel" aria-label="Type"></div>
     <div id="feed" aria-live="polite"></div>
-    <div class="center"><button type="button" class="ghost" id="more" hidden data-i18n="loadMore">加载更多</button></div>
+    <div class="center"><button type="button" class="ghost" id="more" hidden data-i18n="loadMore">Load more</button></div>
   </section>
 
   <section id="view-topics" hidden>
     <div class="view-head">
-      <h1 data-i18n="topicsTitle">话题社区</h1>
-      <p class="muted" data-i18n="topicsSub">围绕同一种情绪或生活话题，看看别人怎么说。</p>
+      <h1 data-i18n="topicsTitle">Topics</h1>
+      <p class="muted" data-i18n="topicsSub">See what others say about the same feeling or part of life.</p>
     </div>
     <div id="topic-groups"></div>
   </section>
 
   <section id="view-write" hidden>
     <div class="view-head">
-      <h1 data-i18n="writeTitle">匿名发布</h1>
-      <p class="muted" data-i18n="writeSub">不用暴露真实身份，写下不方便和熟人讲的话。</p>
+      <h1 data-i18n="writeTitle">Post anonymously</h1>
+      <p class="muted" data-i18n="writeSub">Write what you can't tell people who know you. Nobody sees who you are.</p>
     </div>
     <form id="post-form" class="panel">
-      <span class="label" data-i18n="kindLabel">类型</span>
-      <div class="filters" id="write-kind" role="radiogroup" data-i18n-aria="kindLabel" aria-label="类型"></div>
-      <span class="label" data-i18n="topicLabel">话题</span>
-      <div class="filters wrap" id="write-topic" role="radiogroup" data-i18n-aria="topicLabel" aria-label="话题"></div>
-      <label for="post-body" class="label" data-i18n="composeLabel">想说点什么？</label>
-      <textarea id="post-body" maxlength="2000" rows="7" required data-i18n-ph="composePh" placeholder="今天让你烦心的事……"></textarea>
+      <span class="label" data-i18n="kindLabel">Type</span>
+      <div class="filters" id="write-kind" role="radiogroup" data-i18n-aria="kindLabel" aria-label="Type"></div>
+      <span class="label" data-i18n="topicLabel">Topic</span>
+      <div class="filters wrap" id="write-topic" role="radiogroup" data-i18n-aria="topicLabel" aria-label="Topic"></div>
+      <label for="post-body" class="label" data-i18n="composeLabel">What's on your mind?</label>
+      <textarea id="post-body" maxlength="2000" rows="7" required data-i18n-ph="composePh" placeholder="Something bothering you, something you realized, or anything at all…"></textarea>
       <div class="row between">
         <span class="count" id="post-count">0 / 2000</span>
-        <button type="submit" class="primary" data-i18n="post">放进树洞</button>
+        <button type="submit" class="primary" data-i18n="post">Post</button>
       </div>
       <p class="status" id="post-status" role="status"></p>
     </form>
@@ -107,45 +96,45 @@
 
   <section id="view-messages" hidden>
     <div class="view-head">
-      <h1 data-i18n="messagesTitle">私信</h1>
-      <p class="muted" data-i18n="messagesSub">在帖子或评论旁点「私信」，就能和对方匿名聊天。</p>
+      <h1 data-i18n="messagesTitle">Messages</h1>
+      <p class="muted" data-i18n="messagesSub">Tap \"Message\" next to any post or comment to chat with its author anonymously.</p>
     </div>
     <div id="conv-list"></div>
   </section>
 
   <section id="view-chat" hidden>
     <div class="chat-head">
-      <a href="#/messages" class="back" data-i18n="backMessages">← 私信</a>
+      <a href="#/messages" class="back" data-i18n="backMessages">← Messages</a>
       <h1 id="chat-title"></h1>
       <button type="button" class="ghost small" id="chat-block"></button>
     </div>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
     <p class="notice small" id="chat-blocked" hidden></p>
     <form id="chat-form" class="chat-form">
-      <label class="sr" for="chat-input" data-i18n="chatPh">写点什么……</label>
-      <textarea id="chat-input" rows="1" maxlength="1000" required data-i18n-ph="chatPh" placeholder="写点什么……"></textarea>
-      <button type="submit" class="primary" data-i18n="send">发送</button>
+      <label class="sr" for="chat-input" data-i18n="chatPh">Write something…</label>
+      <textarea id="chat-input" rows="1" maxlength="1000" required data-i18n-ph="chatPh" placeholder="Write something…"></textarea>
+      <button type="submit" class="primary" data-i18n="send">Send</button>
     </form>
     <p class="status" id="chat-status" role="status"></p>
   </section>
 
   <section id="view-admin" hidden>
-    <div class="view-head"><h1 data-i18n="adminTitle">待处理的举报</h1></div>
+    <div class="view-head"><h1 data-i18n="adminTitle">Open reports</h1></div>
     <div id="report-list"></div>
   </section>
 </main>
 
 <footer class="help">
   <div class="help-inner">
-    <strong data-i18n="helpTitle">如果你正处在危险中，或有伤害自己的想法</strong>
-    <p data-i18n="helpBody">树洞不能替代专业帮助。请立即联系身边信任的人，或拨打心理援助热线：</p>
+    <strong data-i18n="helpTitle">If you're in danger or thinking about hurting yourself</strong>
+    <p data-i18n="helpBody">Treehole is not a substitute for professional help. Reach out to someone you trust, or call a support line:</p>
     <ul>
-      <li><span data-i18n="helpCN">中国大陆 全国心理援助热线</span> <b>12356</b></li>
-      <li><span data-i18n="helpBJ">北京心理危机研究与干预中心</span> <b>010-82951332</b></li>
-      <li><span data-i18n="helpUS">美国 危机热线（电话或短信）</span> <b>988</b></li>
-      <li><span data-i18n="helpOther">其他国家和地区：</span> findahelpline.com</li>
+      <li><span data-i18n="helpCN">Mainland China national mental health line</span> <b>12356</b></li>
+      <li><span data-i18n="helpBJ">Beijing Psychological Crisis Center</span> <b>010-82951332</b></li>
+      <li><span data-i18n="helpUS">US Suicide & Crisis Lifeline (call or text)</span> <b>988</b></li>
+      <li><span data-i18n="helpOther">Other countries:</span> findahelpline.com</li>
     </ul>
-    <p class="muted" data-i18n="helpEmergency">遇到紧急危险，请拨打当地急救电话（中国 120 / 110，美国 911）。</p>
+    <p class="muted" data-i18n="helpEmergency">In an emergency, call local emergency services (China 120 / 110, US 911).</p>
   </div>
 </footer>
 
@@ -157,8 +146,8 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=202611152020"></script>
-<script src="i18n.js?v=202611152020"></script>
-<script src="app.js?v=202611152020"></script>
+<script src="config.js?v=202612012030"></script>
+<script src="i18n.js?v=202612012030"></script>
+<script src="app.js?v=202612012030"></script>
 </body>
 </html>

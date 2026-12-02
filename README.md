@@ -6,7 +6,7 @@ An anonymous community for sharing what weighs on you and listening to others. S
 
 ## Features
 
-- **Sign-in required**: email code or magic link. Others see only a random nickname (like `tree#0382`), never your email.
+- **No sign-in needed**: each visitor gets an anonymous account in their browser automatically, shown only as a random nickname (like `tree#0382`). Clearing browser data starts a new identity.
 - **Post anonymously**: write a secret, reflection or note and tag it with a topic.
 - **Square**: browse everyone's posts, filter by type, and comment to comfort and talk with each other.
 - **Topics**: browse by feeling (sad, anxious, angry, lonely, exhausted, happy) or by area of life (school, work, love, family, friends, growing up, wellbeing, other).
@@ -14,7 +14,7 @@ An anonymous community for sharing what weighs on you and listening to others. S
 - **Anonymous ratings and reports**: mark posts and comments helpful or not helpful with an optional one-line note; report harassment, hate, spam or self-harm risk.
 - **Admin panel**: admins review reports, hide content and ban authors. They can read only the private messages that were reported.
 - **Flood control**: each person can send at most 5 posts, 20 comments and 60 messages every 10 minutes.
-- Chinese/English switch and crisis hotlines on every page.
+- Crisis hotlines on every page.
 
 ## Stack
 
@@ -27,13 +27,14 @@ An anonymous community for sharing what weighs on you and listening to others. S
 1. **Supabase**: create a project at https://supabase.com. In **SQL Editor**, run `supabase/schema.sql`, then `supabase/002_communities.sql`.
 2. **Config**: copy the Project URL and the publishable (anon) key from **Project Settings → API Keys** into `config.js`. That key is meant to be public; the database rules decide what it can do. Never put the secret or `service_role` key in this repo.
 3. **Auth URLs**: under **Authentication → URL Configuration**, set Site URL and Redirect URLs to your GitHub Pages address.
-4. **Email**: under **Authentication → Emails → SMTP Settings**, add custom SMTP (for example Brevo: host `smtp-relay.brevo.com`, port `587`). Then edit the **Magic Link** template to include `{{ .Token }}` so emails carry a sign-in code. To use link-only emails instead, set `emailCode: false` in `config.js`.
-5. **Admin**: sign in once, then run:
+4. **Anonymous sign-ins**: under **Authentication → Sign In / Providers**, turn on **Allow anonymous sign-ins**. Without it the site can't open.
+5. **Email (admin only)**: the admin signs in by email at `#/signin`. under **Authentication → Emails → SMTP Settings**, add custom SMTP (for example Brevo: host `smtp-relay.brevo.com`, port `587`). Then edit the **Magic Link** template to include `{{ .Token }}` so emails carry a sign-in code. To use link-only emails instead, set `emailCode: false` in `config.js`.
+6. **Admin**: sign in once at `#/signin`, then run:
    ```sql
    update public.profiles set is_admin = true
      where id = (select id from auth.users where email = 'YOUR_EMAIL');
    ```
-6. **GitHub Pages**: under **Settings → Pages**, deploy from branch `main`, folder `/ (root)`.
+7. **GitHub Pages**: under **Settings → Pages**, deploy from branch `main`, folder `/ (root)`.
 
 When you change `style.css` or any `.js` file, bump the `?v=` numbers in `index.html` so browsers fetch the new files.
 
